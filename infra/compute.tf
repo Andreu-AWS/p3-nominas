@@ -25,4 +25,31 @@ resource "aws_iam_role_policy_attachment" "p3_ec2_ssm_role_attach" {
 resource "aws_iam_instance_profile" "p3_ssm_instance_profile" {
   name = "p3-ssm-instance-profile"
   role = aws_iam_role.p3_ec2_ssm_role.name
-} 
+}
+
+data "aws_ami" "al2023_arm" {
+  most_recent = true
+  owners      = ["amazon"]
+
+  filter {
+    name   = "name"
+    values = ["al2023-ami-2023.*-arm64"]
+  }
+
+
+  filter {
+    name   = "architecture"
+    values = ["arm64"]
+  }
+}
+resource "aws_instance" "backend" {
+  ami                    = data.aws_ami.al2023_arm.id
+  instance_type          = "t4g.micro"
+  subnet_id              = aws_subnet.privada-A.id
+  vpc_security_group_ids = [aws_security_group.p3-ec2-sg.id]
+  iam_instance_profile   = aws_iam_instance_profile.p3_ssm_instance_profile.name
+
+  tags = {
+    Name = "p3-backend"
+  }
+}
