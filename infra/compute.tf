@@ -51,7 +51,8 @@ resource "aws_instance" "backend" {
   user_data              = file("${path.module}/../scripts/hardening.sh")
 
   metadata_options {
-    http_tokens = "required"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 1
   }
 
   root_block_device {

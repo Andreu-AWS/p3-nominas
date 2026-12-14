@@ -20,7 +20,7 @@ provider "aws" {
       Project     = "p3-nominas"
       Environment = "dev"
       Owner       = "Andreu"
-      ManagedBy   = "Terraform"
+      ManagedBy   = "terraform"
     }
   }
 }
